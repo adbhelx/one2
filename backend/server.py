@@ -552,13 +552,6 @@ async def seed_data():
         year="2024-2025"
     )
     
-    student1 = Student(
-        user_id=str(uuid.uuid4()),
-        full_name="سالم محمد",
-        class_id=class1.id,
-        parent_id=parent1.id
-    )
-    
     student1_user = User(
         username="salem",
         email="salem@school.com",
@@ -568,6 +561,13 @@ async def seed_data():
         class_id=class1.id,
         parent_id=parent1.id,
         is_class_leader=True
+    )
+    
+    student1 = Student(
+        user_id=student1_user.id,
+        full_name="سالم محمد",
+        class_id=class1.id,
+        parent_id=parent1.id
     )
     
     subject1 = Subject(
