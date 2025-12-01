@@ -412,7 +412,12 @@ async def get_class_assignments(class_id: str, current_user: dict = Depends(get_
 
 @api_router.post("/assignments/{assignment_id}/submit")
 async def submit_assignment(assignment_id: str, current_user: dict = Depends(get_current_user)):
-    submission = AssignmentSubmission(assignment_id=assignment_id, student_id=current_user['id'])
+    # Get student_id from user_id
+    student = await db.students.find_one({"user_id": current_user['id']}, {"_id": 0})
+    if not student:
+        raise HTTPException(status_code=404, detail="الطالب غير موجود")
+    
+    submission = AssignmentSubmission(assignment_id=assignment_id, student_id=student['id'])
     doc = submission.model_dump()
     doc['submitted_at'] = doc['submitted_at'].isoformat()
     await db.assignment_submissions.insert_one(doc)
