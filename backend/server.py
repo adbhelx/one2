@@ -642,7 +642,17 @@ async def seed_data():
         if 'enrollment_date' in doc:
             doc['enrollment_date'] = doc['enrollment_date'].isoformat()
         
-        collection_name = type(item).__name__.lower() + 's'
+        # Map model names to collection names
+        type_name = type(item).__name__
+        collection_map = {
+            'Class': 'classes',
+            'Student': 'students',
+            'Subject': 'subjects',
+            'Assignment': 'assignments',
+            'Invoice': 'invoices',
+            'Schedule': 'schedules'
+        }
+        collection_name = collection_map.get(type_name, type_name.lower() + 's')
         await db[collection_name].insert_one(doc)
     
     return {"message": "تم إضافة البيانات التجريبية بنجاح"}
