@@ -389,6 +389,11 @@ async def create_grade(grade_data: GradeCreate, current_user: dict = Depends(get
 
 @api_router.get("/grades/student/{student_id}")
 async def get_student_grades(student_id: str, current_user: dict = Depends(get_current_user)):
+    # Check if student_id is actually a user_id
+    student = await db.students.find_one({"user_id": student_id}, {"_id": 0})
+    if student:
+        student_id = student['id']
+    
     grades = await db.grades.find({"student_id": student_id}, {"_id": 0}).to_list(1000)
     return grades
 
